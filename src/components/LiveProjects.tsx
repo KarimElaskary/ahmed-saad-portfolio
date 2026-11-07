@@ -13,10 +13,19 @@ import otakuverse from "../assets/otakuverse.jpeg";
 import fionka from "../assets/fionka.jpeg";
 import livabed from "../assets/livabed.jpeg";
 import massagejedah from "../assets/massagejedah.jpeg";
+import mazagelmelok from "../assets/mazagelmelok.jpg";
 
 import DemoProjects from "./DemoProjects";
 
 const projects: Project[] = [
+  {
+    image: mazagelmelok,
+    title:
+      "Mazag El Melouk - Premium Nuts & Snacks E-commerce Store (Shopify)",
+    description:
+      "Rebuilt and developed a conversion-focused e-commerce store for Mazag El Melouk, a premium nuts, snacks, sweets, coffee, and dried fruits brand. The project combined e-commerce strategy, UX/UI, CRO, Shopify development, product architecture, and mobile optimization to transform the store into a more structured and intuitive shopping experience. The website was strategically organized around product discovery, best sellers, categories, promotional offers, trust elements, and brand storytelling, with a strong focus on reducing friction and guiding customers from discovery to purchase.",
+    demo: "https://mazagalmelouk.com/",
+  },
   {
     image: massagejedah,
     title:
