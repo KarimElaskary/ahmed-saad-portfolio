@@ -1,5 +1,5 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination, Autoplay } from 'swiper/modules';
+import { Navigation, Pagination } from 'swiper/modules';
 import type { Project } from '../types';
 
 import 'swiper/css';
@@ -90,11 +90,7 @@ const DemoProjects = () => {
               prevEl: ".demo-projects-prev",
               nextEl: ".demo-projects-next",
             }}
-            autoplay={{
-              delay: 5000,
-              disableOnInteraction: false,
-            }}
-            modules={[Pagination, Navigation, Autoplay]}
+            modules={[Pagination, Navigation]}
             className="project-swiper !pb-16"
             breakpoints={{
               320: { slidesPerView: 1 },
