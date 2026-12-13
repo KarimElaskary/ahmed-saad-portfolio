@@ -14,6 +14,7 @@ import fionka from "../assets/fionka.jpeg";
 import livabed from "../assets/livabed.jpeg";
 import massagejedah from "../assets/massagejedah.jpeg";
 import mazagelmelok from "../assets/mazagelmelok.jpg";
+import kintur from "../assets/kintur.jpeg"
 
 import DemoProjects from "./DemoProjects";
 
@@ -27,16 +28,24 @@ const projects: Project[] = [
     demo: "https://mazagalmelouk.com/",
   },
   {
+    image: kintur,
+    title:
+      "KINTUR — Men’s Homewear (Shopify)",
+    description:
+      "Designed and developed a Shopify landing page for KINTUR, a men's homewear brand targeting the Iraqi market. The project focused on creating a clear, mobile-first shopping experience that highlights the product offer, presents the six available colors, simplifies size selection, and guides customers through a streamlined purchase journey.",
+    demo: "https://massagejedah.com/",
+  },
+  {
     image: massagejedah,
     title:
-      "Massage Riyadh — Hotel Massage Landing Page ( Shopify )",
+      "Massage Riyadh — Hotel Massage Landing Page (Shopify)",
     description:
       "A luxury, conversion-focused landing page for a premium men’s home & hotel massage service in Riyadh, built with a black & gold visual identity, clear UX hierarchy, and a streamlined WhatsApp booking journey.",
     demo: "https://massagejedah.com/",
   },
   {
     image: livabed,
-    title: "Livabed — Luxury Sleep Experience ( Shopify )",
+    title: "Livabed — Luxury Sleep Experience (Shopify)",
     description:
       "A refined Shopify experience crafted for premium comfort and effortless shopping. From the visual identity to product presentation and conversion-focused UX, every detail was designed to give Livabed a luxury, hotel-inspired presence while making the journey from discovery to purchase smoother and more intuitive. Shopify Development · UX/UI · CRO · SEO · E-commerce Strategy",
     demo: "https://livabed.com/",
@@ -93,26 +102,50 @@ const LiveProjects = () => {
           </h1>
         </div>
 
-        <Swiper
-          spaceBetween={30}
-          pagination={{ clickable: true }}
-          navigation={true}
-          autoplay={{
-            delay: 5000,
-            disableOnInteraction: false,
-          }}
-          modules={[Pagination, Navigation, Autoplay]}
-          className="project-swiper !pb-16"
-          breakpoints={{
-            320: { slidesPerView: 1 },
-            768: { slidesPerView: 2 },
-            1280: { slidesPerView: 3 },
-          }}
-        >
+        <div className="relative lg:px-16">
+          <button
+            type="button"
+            aria-label="Previous project"
+            className="live-projects-prev hidden lg:flex items-center justify-center absolute left-0 top-[calc(50%-2rem)] -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-white hover:bg-primary hover:text-black hover:border-primary transition-all duration-300 cursor-pointer [&.swiper-button-disabled]:opacity-25 [&.swiper-button-disabled]:pointer-events-none"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            aria-label="Next project"
+            className="live-projects-next hidden lg:flex items-center justify-center absolute right-0 top-[calc(50%-2rem)] -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-white hover:bg-primary hover:text-black hover:border-primary transition-all duration-300 cursor-pointer [&.swiper-button-disabled]:opacity-25 [&.swiper-button-disabled]:pointer-events-none"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <Swiper
+            spaceBetween={30}
+            pagination={{ clickable: true }}
+            navigation={{
+              prevEl: ".live-projects-prev",
+              nextEl: ".live-projects-next",
+            }}
+            autoplay={{
+              delay: 5000,
+              disableOnInteraction: false,
+            }}
+            modules={[Pagination, Navigation, Autoplay]}
+            className="project-swiper !pb-16"
+            breakpoints={{
+              320: { slidesPerView: 1 },
+              768: { slidesPerView: 2 },
+              1280: { slidesPerView: 3 },
+            }}
+          >
           {projects.map((project, index) => (
             <SwiperSlide key={index}>
-              <div className="glass rounded-[2rem] overflow-hidden flex flex-col h-full group border border-white/5 hover:border-primary/20 transition-all duration-500 shadow-2xl">
-                <div className="aspect-[16/10] overflow-hidden relative">
+              <div className="glass rounded-[2rem] overflow-hidden flex flex-col w-full h-[540px] group border border-white/5 hover:border-primary/20 transition-all duration-500 shadow-2xl">
+                <div className="h-60 w-full shrink-0 overflow-hidden relative">
                   <img
                     src={project.image}
                     alt={project.title}
@@ -122,17 +155,17 @@ const LiveProjects = () => {
                 </div>
 
                 <div className="p-8 flex flex-col flex-grow space-y-4">
-                  <h3 className="text-2xl font-bold tracking-tight">
+                  <h3 className="text-2xl font-bold tracking-tight line-clamp-2">
                     {project.title}
                   </h3>
-                  <p className="text-white/50 text-sm leading-relaxed flex-grow line-clamp-4">
+                  <p className="text-white/50 text-sm leading-relaxed line-clamp-4">
                     {project.description}
                   </p>
                   <a
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all group/link"
+                    className="mt-auto inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all group/link"
                   >
                     View Store
                     <svg
@@ -153,7 +186,8 @@ const LiveProjects = () => {
               </div>
             </SwiperSlide>
           ))}
-        </Swiper>
+          </Swiper>
+        </div>
       </div>
 
       <style>{`
@@ -169,34 +203,6 @@ const LiveProjects = () => {
           background: var(--color-primary);
           width: 32px;
           border-radius: 6px;
-        }
-        .project-swiper .swiper-button-next,
-        .project-swiper .swiper-button-prev {
-          width: 54px;
-          height: 54px;
-          background: oklch(100% 0 0 / 0.05);
-          backdrop-filter: blur(8px);
-          border: 1px solid oklch(100% 0 0 / 0.1);
-          border-radius: 100%;
-          color: white;
-          transition: all 0.3s ease;
-        }
-        .project-swiper .swiper-button-next:after,
-        .project-swiper .swiper-button-prev:after {
-          font-size: 1.2rem;
-          font-weight: bold;
-        }
-        .project-swiper .swiper-button-next:hover,
-        .project-swiper .swiper-button-prev:hover {
-          background: var(--color-primary);
-          color: black;
-          border-color: var(--color-primary);
-        }
-        @media (max-width: 1024px) {
-          .project-swiper .swiper-button-next,
-          .project-swiper .swiper-button-prev {
-            display: none;
-          }
         }
       `}</style>
       <DemoProjects />

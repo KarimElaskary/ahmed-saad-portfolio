@@ -62,26 +62,50 @@ const DemoProjects = () => {
           <h1 className="text-4xl md:text-6xl font-bold">Demo <span className="text-white/60">Projects</span></h1>
         </div>
 
-        <Swiper
-          spaceBetween={30}
-          pagination={{ clickable: true }}
-          navigation={true}
-          autoplay={{
-            delay: 5000,
-            disableOnInteraction: false,
-          }}
-          modules={[Pagination, Navigation, Autoplay]}
-          className="project-swiper !pb-16"
-          breakpoints={{
-            320: { slidesPerView: 1 },
-            768: { slidesPerView: 2 },
-            1280: { slidesPerView: 3 },
-          }}
-        >
+        <div className="relative lg:px-16">
+          <button
+            type="button"
+            aria-label="Previous demo project"
+            className="demo-projects-prev hidden lg:flex items-center justify-center absolute left-0 top-[calc(50%-2rem)] -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-white hover:bg-primary hover:text-black hover:border-primary transition-all duration-300 cursor-pointer [&.swiper-button-disabled]:opacity-25 [&.swiper-button-disabled]:pointer-events-none"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            aria-label="Next demo project"
+            className="demo-projects-next hidden lg:flex items-center justify-center absolute right-0 top-[calc(50%-2rem)] -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-white hover:bg-primary hover:text-black hover:border-primary transition-all duration-300 cursor-pointer [&.swiper-button-disabled]:opacity-25 [&.swiper-button-disabled]:pointer-events-none"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <Swiper
+            spaceBetween={30}
+            pagination={{ clickable: true }}
+            navigation={{
+              prevEl: ".demo-projects-prev",
+              nextEl: ".demo-projects-next",
+            }}
+            autoplay={{
+              delay: 5000,
+              disableOnInteraction: false,
+            }}
+            modules={[Pagination, Navigation, Autoplay]}
+            className="project-swiper !pb-16"
+            breakpoints={{
+              320: { slidesPerView: 1 },
+              768: { slidesPerView: 2 },
+              1280: { slidesPerView: 3 },
+            }}
+          >
           {projects.map((project, index) => (
             <SwiperSlide key={index}>
-              <div className="glass rounded-[2rem] overflow-hidden flex flex-col h-full group border border-white/5 hover:border-primary/20 transition-all duration-500 shadow-2xl">
-                <div className="aspect-[16/10] overflow-hidden relative">
+              <div className="glass rounded-[2rem] overflow-hidden flex flex-col w-full h-[540px] group border border-white/5 hover:border-primary/20 transition-all duration-500 shadow-2xl">
+                <div className="h-60 w-full shrink-0 overflow-hidden relative">
                   <img 
                     src={project.image} 
                     alt={project.title} 
@@ -91,15 +115,15 @@ const DemoProjects = () => {
                 </div>
                 
                 <div className="p-8 flex flex-col flex-grow space-y-4">
-                  <h3 className="text-2xl font-bold tracking-tight">{project.title}</h3>
-                  <p className="text-white/50 text-sm leading-relaxed flex-grow line-clamp-4">
+                  <h3 className="text-2xl font-bold tracking-tight line-clamp-2">{project.title}</h3>
+                  <p className="text-white/50 text-sm leading-relaxed line-clamp-4">
                     {project.description}
                   </p>
                   <a 
                     href={project.demo} 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all group/link"
+                    className="mt-auto inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all group/link"
                   >
                     View Project Case Study
                     <svg className="w-5 h-5 group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -110,7 +134,8 @@ const DemoProjects = () => {
               </div>
             </SwiperSlide>
           ))}
-        </Swiper>
+          </Swiper>
+        </div>
       </div>
 
       <style>{`
@@ -126,34 +151,6 @@ const DemoProjects = () => {
           background: var(--color-primary);
           width: 32px;
           border-radius: 6px;
-        }
-        .project-swiper .swiper-button-next,
-        .project-swiper .swiper-button-prev {
-          width: 54px;
-          height: 54px;
-          background: oklch(100% 0 0 / 0.05);
-          backdrop-filter: blur(8px);
-          border: 1px solid oklch(100% 0 0 / 0.1);
-          border-radius: 100%;
-          color: white;
-          transition: all 0.3s ease;
-        }
-        .project-swiper .swiper-button-next:after,
-        .project-swiper .swiper-button-prev:after {
-          font-size: 1.2rem;
-          font-weight: bold;
-        }
-        .project-swiper .swiper-button-next:hover,
-        .project-swiper .swiper-button-prev:hover {
-          background: var(--color-primary);
-          color: black;
-          border-color: var(--color-primary);
-        }
-        @media (max-width: 1024px) {
-          .project-swiper .swiper-button-next,
-          .project-swiper .swiper-button-prev {
-            display: none;
-          }
         }
       `}</style>
     </section>
